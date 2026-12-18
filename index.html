@@ -421,6 +421,15 @@
       border: 1px solid #edf0ec;
     }
 
+    /* Desktop mini cards use existing category colors; dots retain availability colors. */
+    .event-mini.type-family { background:#edf4e9; color:#405b3c; border-color:#dce9d6; }
+    .event-mini.type-night { background:#edf0f7; color:#485674; border-color:#dde3ef; }
+    .event-mini.type-adult { background:#f1ead8; color:#745c2b; border-color:#e4d9ba; }
+    .event-mini.type-special { background:#f7ece8; color:#754e42; border-color:#ecdcd5; }
+    .event-mini.type-family .event-mini-title,
+    .event-mini.type-night .event-mini-title,
+    .event-mini.type-adult .event-mini-title,
+    .event-mini.type-special .event-mini-title { color:inherit; }
     .event-mini-title {
       min-width: 0;
       overflow: hidden;
@@ -1179,7 +1188,9 @@
         for (const event of events) {
           const availability = availabilityInfo(event);
           const mini = document.createElement("div");
-          mini.className = "event-mini";
+          const type = typeInfo(event.event_type);
+          mini.className = "event-mini " + type.className;
+          mini.title = type.label + "｜" + event.title;
           mini.innerHTML = `
             <span class="status-dot ${availability.dot}" aria-hidden="true"></span>
             <span class="event-mini-title">${escapeHTML(event.title)}</span>
