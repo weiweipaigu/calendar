@@ -213,6 +213,7 @@
       border-color: #dde3ef;
     }
 
+    .type-adult { background:#f1ead8; color:#745c2b; border-color:#e4d9ba; }
     .type-special {
       background: #f7ece8;
       color: #8a6256;
@@ -848,6 +849,7 @@
               <div class="legend-row" aria-label="活動分類篩選">
                 <button class="type-chip type-family filter-chip" type="button" data-filter="family_day" aria-pressed="false">日間親子活動</button>
                 <button class="type-chip type-night filter-chip" type="button" data-filter="night" aria-pressed="false">夜間觀察活動</button>
+                <button class="type-chip type-adult filter-chip" type="button" data-filter="adult" aria-pressed="false" title="不限年齡，適合能自主參與活動的朋友">大人活動</button>
                 <button class="type-chip type-special filter-chip" type="button" data-filter="special" aria-pressed="false">社群特別活動</button>
               </div>
             </div>
@@ -928,6 +930,7 @@
     const TYPE_MAP = {
       family_day: { label: "日間親子活動", className: "type-family" },
       night: { label: "夜間觀察活動", className: "type-night" },
+      adult: { label: "大人活動", className: "type-adult" },
       special: { label: "社群特別活動", className: "type-special" }
     };
 
