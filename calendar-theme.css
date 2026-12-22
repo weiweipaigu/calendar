@@ -1,0 +1,129 @@
+/* Website UI 2.0 — shared brand palette, independent of calendar state. */
+:root {
+  --accent: #345744;
+  --accent-soft: #e4ede4;
+  --text: #203b30;
+  --muted: #53685c;
+  --max: 1120px;
+  --radius: 16px;
+  --bg: #f7f5ef;
+  --page-top: #e9eee4;
+  --page-heading: #203b30;
+  --page-muted: #53685c;
+  --page-link: #345744;
+  --hero-bg: #203b30;
+  --hero-fade: #385343;
+  --hero-copy: #fffdf5;
+  --hero-muted: #e0e8dc;
+  --forest-distant: #8d9e79;
+  --forest-middle: #647f62;
+  --forest-near: #2e5945;
+  --forest-leaf: #9cb587;
+  --forest-line: #d4d7b1;
+  --forest-light: #ead39a;
+  --focus: #986b27;
+}
+:root[data-forest-theme="night"] {
+  --bg: #182d34;
+  --page-top: #25434b;
+  --page-heading: #fffdf5;
+  --page-muted: #d7e2da;
+  --page-link: #e6d5a9;
+  --hero-bg: #142c39;
+  --hero-fade: #28505a;
+  --hero-copy: #fffdf5;
+  --hero-muted: #e2e8e4;
+  --forest-distant: #58767b;
+  --forest-middle: #365c60;
+  --forest-near: #203b43;
+  --forest-leaf: #6c9291;
+  --forest-line: #a9c2ba;
+  --forest-light: #f2e0ac;
+}
+html { scroll-padding-top: 100px; }
+body {
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Segoe UI", sans-serif;
+  background: linear-gradient(172deg, var(--page-top) 0, var(--bg) 520px) no-repeat var(--bg);
+}
+.nav { background: #f7f5ef; }
+.hero { padding: 34px 0 20px; }
+.hero-box {
+  padding: 26px 30px 22px;
+  border: 0;
+  border-radius: 20px;
+  background: linear-gradient(115deg,var(--hero-bg) 20%,var(--hero-fade) 100%);
+  color: var(--hero-copy);
+}
+.hero-intro {
+  position: relative;
+  isolation: isolate;
+  min-height: 124px;
+  display: flex;
+  align-items: center;
+}
+.hero-copy { position: relative; z-index: 1; max-width: 65%; }
+.hero .lead { color: var(--hero-muted); max-width: 610px; margin: 0; }
+.hero h1 { font-size: clamp(1.95rem, 4vw, 2.85rem); letter-spacing: -.025em; margin-bottom: 8px; }
+.hero-forest {
+  position: absolute;
+  right: -10px;
+  top: -16px;
+  width: min(37%, 420px);
+  height: 158px;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+}
+.hero-forest .night-detail { display: none; }
+:root[data-forest-theme="night"] .hero-forest .day-detail { display: none; }
+:root[data-forest-theme="night"] .hero-forest .night-detail { display: inline; }
+.guide-card {
+  position: relative;
+  margin-top: 12px;
+  padding: 18px 20px;
+  background: #fffdf5;
+  border: 1px solid #fffdf5;
+  color: var(--text);
+  border-radius: 14px;
+}
+.calendar-title, .active-filter-bar, footer { color: var(--page-heading); }
+.active-filter-bar, footer { color: var(--page-muted); }
+.clear-filter-btn, .footer-links a:hover { color: var(--page-link); }
+.calendar-shell, .event-panel { border-radius: 16px; box-shadow: none; }
+.event-card { border-radius: 14px; }
+.day { border-radius: 11px; color: var(--text); }
+#loadError:empty { display: none; }
+.control-btn, .btn { border-radius: 10px; min-height: 44px; }
+.filter-chip { min-height: 44px; padding: 7px 12px; }
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+:root[data-forest-theme="night"] .clear-filter-btn:focus-visible,
+:root[data-forest-theme="night"] footer a:focus-visible { outline-color: #ead39a; }
+@media (max-width:820px) {
+  .hero-box { padding: 24px 22px 18px; }
+  .hero-intro { min-height: 110px; }
+  .hero-copy { max-width: 70%; }
+  .hero-forest { width: 35%; height: 140px; right: -6px; top: -12px; }
+}
+@media (max-width:640px) {
+  html { scroll-padding-top: 122px; }
+  .hero { padding: 22px 0 12px; }
+  .hero-box { padding: 22px 14px 14px; }
+  .hero-intro { display: block; min-height: 100px; padding-bottom: 60px; }
+  .hero-copy { max-width: 100%; padding: 0 4px; }
+  .hero h1 { font-size: clamp(1.65rem, 7vw, 2.15rem); }
+  .hero-forest { width: min(67%, 220px); height: 84px; right: -8px; top: auto; bottom: -12px; opacity: .95; }
+  .guide-card { margin-top: 14px; padding: 14px; }
+  .legend-row { gap: 6px; }
+  .filter-chip { padding: 6px 9px; font-size: .8rem; }
+  .calendar-shell { padding: 9px; }
+  .day { border-radius: 9px; }
+  .control-btn { padding-inline: 11px; }
+  .event-panel { padding: 16px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
