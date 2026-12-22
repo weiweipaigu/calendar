@@ -65,7 +65,9 @@ try{
     await ev("document.querySelector('[data-filter=night]').click();document.querySelector('.day[data-date=\"2027-03-15\"]').click()");
     assert.ok(await ev("document.querySelector('[data-filter=night]').getAttribute('aria-pressed')==='true'&&document.querySelectorAll('.event-card').length===1&&document.querySelector('.event-card .btn').href==='https://booking.weiweipaigu.com/?event=qa-night'"));
     await ev("document.querySelector('#clear-filter-btn').click();document.querySelector('.day[data-date=\"2027-03-20\"]').click()");
-    assert.ok(await ev("document.querySelector('.event-card .btn').getAttribute('aria-disabled')==='true'&&document.querySelector('.event-card .btn').textContent.trim()==='已額滿'"));
+    assert.ok(await ev("(()=>{const b=document.querySelector('.event-card .btn'),badge=document.querySelector('.event-card .availability-badge');return b.getAttribute('aria-disabled')===null&&!b.classList.contains('disabled')&&b.textContent.trim()==='登記備取'&&b.href==='https://booking.weiweipaigu.com/?event=qa-adult'&&badge.classList.contains('full')&&badge.textContent.includes('已額滿');})()"),'open full event exposes active waitlist while retaining full badge');
+    await ev(`document.querySelector('.day[data-date="2027-03-27"]').click()`);
+    assert.ok(await ev("(()=>{const b=document.querySelector('.event-card .btn');return b.getAttribute('aria-disabled')==='true'&&b.classList.contains('disabled')&&!b.hasAttribute('href')&&b.textContent.trim()==='目前未開放報名';})()"),'closed event cannot be entered');
     await ev("changeMonth(1)");assert.match(await ev("document.querySelector('#calendar-title').textContent"),/2027 年 4 月/);
     await ev("goToday()");assert.match(await ev("document.querySelector('#calendar-title').textContent"),/2027 年 3 月/);
    }
