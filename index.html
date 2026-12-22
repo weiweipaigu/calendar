@@ -821,6 +821,8 @@
   </style>
   <link rel="stylesheet" href="https://www.weiweipaigu.com/shared/navbar.css" />
   <script src="https://www.weiweipaigu.com/shared/navbar.js" defer></script>
+  <link rel="stylesheet" href="./calendar-theme.css?v=20" />
+  <script src="./calendar-theme.js?v=20"></script>
 </head>
 
 <body>
@@ -840,8 +842,56 @@
   <header class="hero">
     <div class="wrap">
       <div class="hero-box">
-        <h1>活動行事曆 / Calendar</h1>
-        <p class="lead">公開活動、近期場次與剩餘名額都整理在這裡。挑一個有空的日子，一起出去撒野吧！</p>
+        <div class="hero-intro">
+          <div class="hero-copy">
+            <h1>活動行事曆 / Calendar</h1>
+            <p class="lead">公開活動、近期場次與剩餘名額都整理在這裡。挑一個有空的日子，一起出去撒野吧！</p>
+          </div>
+          <svg class="hero-forest" viewBox="0 0 440 190" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <g id="calendar-tree-wide">
+                <path d="M41 161 Q43 121 35 92 L43 91 Q50 125 50 160Z" fill="var(--forest-line)" opacity=".58"/>
+                <path d="M44 126 Q27 110 21 96 M47 137 Q62 119 72 103" fill="none" stroke="var(--forest-line)" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+                <path d="M2 78 Q-5 59 15 50 Q10 31 32 25 Q41 6 63 20 Q87 17 90 38 Q108 47 97 66 Q107 84 88 92 Q82 107 61 100 Q44 114 30 99 Q9 102 2 78Z" fill="var(--forest-leaf)" stroke="var(--forest-line)" stroke-width="1.25" stroke-linejoin="round"/>
+                <path d="M18 61 Q24 50 37 49 M52 34 Q66 28 77 37 M61 83 Q74 78 80 65 M36 77 Q45 67 48 58" fill="none" stroke="var(--forest-line)" stroke-width="1.2" stroke-linecap="round" opacity=".68"/>
+              </g>
+              <g id="calendar-tree-tall">
+                <path d="M35 147 Q38 98 33 77 L41 77 Q43 111 43 146Z" fill="var(--forest-line)" opacity=".65"/>
+                <path d="M37 102 Q-1 99 13 74 Q1 57 20 45 Q18 24 32 9 Q40 0 49 13 Q60 30 58 43 Q78 55 67 72 Q79 98 37 102Z" fill="var(--forest-middle)" stroke="var(--forest-line)" stroke-width="1.25" stroke-linejoin="round"/>
+                <path d="M38 22 Q44 50 39 78 M39 62 Q26 54 22 48 M38 75 Q52 69 58 62" fill="none" stroke="var(--forest-line)" stroke-width="1.25" stroke-linecap="round" opacity=".65"/>
+              </g>
+              <g id="calendar-fern" stroke="var(--forest-line)" stroke-width="1.25" stroke-linecap="round" fill="none">
+                <path d="M1 28 Q2 13 14 4 M1 28 Q7 13 1 3 M1 28 Q-6 14 -17 7"/>
+                <path d="M8 12 L13 11 M5 17 L12 17 M-1 11 L-6 5 M0 16 L-7 11 M-8 15 L-12 16 M-12 11 L-16 12"/>
+              </g>
+            </defs>
+            <g class="day-detail" fill="none" stroke="var(--forest-light)" stroke-linecap="round">
+              <circle cx="318" cy="43" r="23" fill="var(--forest-light)" stroke="none" opacity=".92"/>
+              <path d="M318 10V4 M318 82V75 M285 43H279 M352 43H358 M294 19L289 14 M342 19L347 14" stroke-width="2" opacity=".65"/>
+              <path d="M220 37q6-5 12 0q6-7 13-4 M250 25q4-4 9 0q4-5 9-2" stroke="var(--forest-line)" stroke-width="1.7"/>
+            </g>
+            <g class="night-detail" fill="var(--forest-light)">
+              <path d="M324 16 A26 26 0 1 0 343 58 Q316 62 308 40 Q303 26 324 16Z" opacity=".95"/>
+              <path d="M255 27v12m-6-6h12 M365 58v10m-5-5h10 M209 45v8m-4-4h8" fill="none" stroke="var(--forest-light)" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="286" cy="11" r="1.6"/><circle cx="380" cy="22" r="2"/><circle cx="234" cy="68" r="1.5"/>
+            </g>
+            <path d="M0 147 Q68 78 139 103 Q205 57 264 103 Q340 62 440 112 L440 190H0Z" fill="var(--forest-distant)" opacity=".55"/>
+            <path d="M0 168 Q68 117 126 139 Q209 89 279 130 Q350 89 440 130L440 190H0Z" fill="var(--forest-middle)" opacity=".85"/>
+            <path d="M0 180 Q65 153 132 163 Q207 135 274 163 Q363 126 440 154V190H0Z" fill="var(--forest-near)"/>
+            <g opacity=".88">
+              <use href="#calendar-tree-tall" x="53" y="54" transform="scale(.88)" />
+              <use href="#calendar-tree-wide" x="132" y="62" transform="scale(.72)"/>
+              <use href="#calendar-tree-tall" x="268" y="55" />
+              <use href="#calendar-tree-wide" x="314" y="23" />
+              <use href="#calendar-tree-tall" x="382" y="34" />
+            </g>
+            <g opacity=".8"><use href="#calendar-fern" x="173" y="155"/><use href="#calendar-fern" x="243" y="150"/><use href="#calendar-fern" x="350" y="155"/><use href="#calendar-fern" x="405" y="160"/></g>
+            <g class="night-detail" fill="var(--forest-light)">
+              <circle cx="180" cy="120" r="2.2"/><circle cx="225" cy="142" r="1.8"/><circle cx="349" cy="114" r="2.4"/><circle cx="389" cy="134" r="1.6"/>
+            </g>
+            <path d="M77 184q53-5 105 0t102-1t109-1" fill="none" stroke="var(--forest-line)" stroke-width="1.25" stroke-linecap="round" opacity=".42"/>
+          </svg>
+        </div>
 
         <section class="guide-card" aria-labelledby="guide-title">
           <h2 id="guide-title">行事曆怎麼看？</h2>
