@@ -91,7 +91,8 @@ body {
 .clear-filter-btn, .footer-links a:hover { color: var(--page-link); }
 .calendar-shell, .event-panel { border-radius: 16px; box-shadow: none; }
 .event-card { border-radius: 14px; }
-.day { border-radius: 11px; }
+.day { border-radius: 11px; color: var(--text); }
+#loadError:empty { display: none; }
 .control-btn, .btn { border-radius: 10px; min-height: 44px; }
 .filter-chip { min-height: 44px; padding: 7px 12px; }
 button:focus-visible, a:focus-visible {
@@ -110,10 +111,10 @@ button:focus-visible, a:focus-visible {
   html { scroll-padding-top: 122px; }
   .hero { padding: 22px 0 12px; }
   .hero-box { padding: 22px 14px 14px; }
-  .hero-intro { min-height: 100px; }
+  .hero-intro { display: block; min-height: 100px; padding-bottom: 60px; }
   .hero-copy { max-width: 100%; padding: 0 4px; }
   .hero h1 { font-size: clamp(1.65rem, 7vw, 2.15rem); }
-  .hero-forest { width: 64%; height: 116px; right: -12px; top: -10px; opacity: .24; }
+  .hero-forest { width: min(67%, 220px); height: 84px; right: -8px; top: auto; bottom: -12px; opacity: .95; }
   .guide-card { margin-top: 14px; padding: 14px; }
   .legend-row { gap: 6px; }
   .filter-chip { padding: 6px 9px; font-size: .8rem; }
