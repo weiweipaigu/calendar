@@ -1079,6 +1079,14 @@
         };
       }
 
+      if (event.remaining == null) {
+        return {
+          dot: "dot-gray",
+          badge: "closed",
+          text: "名額暫時無法確認"
+        };
+      }
+
       if (remaining <= 0) {
         return {
           dot: "dot-red",
@@ -1140,12 +1148,14 @@
             先保留 events 資料，再合併 RPC 回傳內容。
             這樣即使 get_event_public 尚未包含 event_type，新欄位也不會消失。
           */
+          const row = !pubError && Array.isArray(pub) ? pub[0] : null;
+          const known = row != null && typeof row.remaining === "number" &&
+            Number.isInteger(row.remaining) && row.remaining >= 0;
           return {
             ...event,
-            ...(pub && pub[0] ? pub[0] : {
-              registered: 0,
-              remaining: event.capacity
-            }),
+            ...(row || {}),
+            registered: known ? row.registered : null,
+            remaining: known ? row.remaining : null,
             event_type: event.event_type
           };
         })
@@ -1341,7 +1351,8 @@
         const availability = availabilityInfo(event);
         const type = typeInfo(event.event_type);
         const closed = event.status !== "open";
-        const full = Number(event.remaining ?? 0) <= 0;
+        const unknown = event.remaining == null;
+        const full = !unknown && Number(event.remaining) <= 0;
         const start = timeText(event.start_time);
         const end = timeText(event.end_time);
 
@@ -1389,7 +1400,7 @@
             class="btn${closed ? " disabled" : ""}"
             ${closed ? 'aria-disabled="true"' : `href="https://booking.weiweipaigu.com/?event=${encodeURIComponent(event.id)}"`}
           >
-            ${closed ? "目前未開放報名" : full ? "登記備取" : "立即報名"}
+            ${closed ? "目前未開放報名" : unknown ? "查看報名狀態" : full ? "登記備取" : "立即報名"}
           </a>
         `;
 
