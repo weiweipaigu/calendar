@@ -11,9 +11,10 @@ const sample=[
  {id:'qa-family',title:'測試｜親子森林探索',event_date:'2027-03-15',start_time:'10:00',end_time:'12:00',location:'測試地點',description:'僅供版型驗收，非正式活動。',capacity:12,price:600,status:'open',event_type:'family_day',remaining:8},
  {id:'qa-night',title:'測試｜夜間生態觀察',event_date:'2027-03-15',start_time:'19:00',end_time:'21:00',location:'測試地點',description:'僅供版型驗收，非正式活動。',capacity:12,price:600,status:'open',event_type:'night',remaining:3},
  {id:'qa-adult',title:'測試｜大人自然走讀',event_date:'2027-03-20',start_time:'09:00',end_time:'12:00',location:'測試地點',description:'僅供版型驗收。',capacity:14,price:600,status:'open',event_type:'adult',remaining:0},
- {id:'qa-special',title:'測試｜社群活動',event_date:'2027-03-27',start_time:'10:00',end_time:'12:00',location:'測試地點',description:'僅供版型驗收。',capacity:20,price:0,status:'closed',event_type:'special',remaining:18}
+ {id:'qa-special',title:'測試｜社群活動',event_date:'2027-03-27',start_time:'10:00',end_time:'12:00',location:'測試地點',description:'僅供版型驗收。',capacity:20,price:0,status:'closed',event_type:'special',remaining:18},
+ ...['error','empty','invalid'].map((kind,i)=>({id:'qa-'+kind,title:'測試｜名額讀取 '+kind,event_date:'2027-03-'+(21+i),start_time:'10:00',end_time:'12:00',location:'測試地點',capacity:12,price:600,status:'open',event_type:'family_day',remaining:0}))
 ];
-const mock='window.supabase={createClient(){const data='+JSON.stringify(sample)+';const q={select(){return this},neq(){return this},order(){return this},then(resolve){resolve({data,error:null})}};return {from(name){if(name!=="events")throw Error("unexpected fixture table");return q},async rpc(name,{p_event_id}){if(name!=="get_event_public")throw Error("unexpected fixture rpc");const e=data.find(x=>x.id===p_event_id);return {data:[{remaining:e.remaining,registered:e.capacity-e.remaining}],error:null}}}}};';
+const mock='window.supabase={createClient(){const data='+JSON.stringify(sample)+';const q={select(){return this},neq(){return this},order(){return this},then(resolve){resolve({data,error:null})}};return {from(name){if(name!=="events")throw Error("unexpected fixture table");return q},async rpc(name,{p_event_id}){if(name!=="get_event_public")throw Error("unexpected fixture rpc");const e=data.find(x=>x.id===p_event_id);if(e.id==="qa-error")return {data:null,error:{message:"fixture failure"}};if(e.id==="qa-empty")return {data:[],error:null};if(e.id==="qa-invalid")return {data:[{remaining:null}],error:null};return {data:[{remaining:e.remaining,registered:e.capacity-e.remaining}],error:null}}}}};';
 const server=createServer(async(req,res)=>{
  const p=new URL(req.url,'http://127.0.0.1').pathname;
  try{
@@ -66,6 +67,10 @@ try{
     assert.ok(await ev("document.querySelector('[data-filter=night]').getAttribute('aria-pressed')==='true'&&document.querySelectorAll('.event-card').length===1&&document.querySelector('.event-card .btn').href==='https://booking.weiweipaigu.com/?event=qa-night'"));
     await ev("document.querySelector('#clear-filter-btn').click();document.querySelector('.day[data-date=\"2027-03-20\"]').click()");
     assert.ok(await ev("(()=>{const b=document.querySelector('.event-card .btn'),badge=document.querySelector('.event-card .availability-badge');return b.getAttribute('aria-disabled')===null&&!b.classList.contains('disabled')&&b.textContent.trim()==='登記備取'&&b.href==='https://booking.weiweipaigu.com/?event=qa-adult'&&badge.classList.contains('full')&&badge.textContent.includes('已額滿');})()"),'open full event exposes active waitlist while retaining full badge');
+    for(const [date,id] of [['2027-03-21','qa-error'],['2027-03-22','qa-empty'],['2027-03-23','qa-invalid']]){
+     await ev(`document.querySelector('.day[data-date="${date}"]').click()`);
+     assert.ok(await ev(`(()=>{const b=document.querySelector('.event-card .btn'),badge=document.querySelector('.event-card .availability-badge');return b.textContent.trim()==='查看報名狀態'&&b.href==='https://booking.weiweipaigu.com/?event=${id}'&&!b.classList.contains('disabled')&&badge.textContent.includes('名額暫時無法確認')&&!badge.textContent.includes('剩餘')&&!badge.classList.contains('full');})()`),'unknown availability must not fabricate seats or imply a waitlist');
+    }
     await ev(`document.querySelector('.day[data-date="2027-03-27"]').click()`);
     assert.ok(await ev("(()=>{const b=document.querySelector('.event-card .btn');return b.getAttribute('aria-disabled')==='true'&&b.classList.contains('disabled')&&!b.hasAttribute('href')&&b.textContent.trim()==='目前未開放報名';})()"),'closed event cannot be entered');
     await ev("changeMonth(1)");assert.match(await ev("document.querySelector('#calendar-title').textContent"),/2027 年 4 月/);
