@@ -1,57 +1,12 @@
-/* Website UI 2.0 — shared brand palette, independent of calendar state. */
-:root {
-  --accent: #345744;
-  --accent-soft: #e4ede4;
-  --text: #203b30;
-  --muted: #53685c;
-  --max: 1120px;
-  --radius: 16px;
-  --bg: #f7f5ef;
-  --page-top: #e9eee4;
-  --page-heading: #203b30;
-  --page-muted: #53685c;
-  --page-link: #345744;
-  --hero-bg: #203b30;
-  --hero-fade: #385343;
-  --hero-copy: #fffdf5;
-  --hero-muted: #e0e8dc;
-  --forest-distant: #8d9e79;
-  --forest-middle: #647f62;
-  --forest-near: #2e5945;
-  --forest-leaf: #9cb587;
-  --forest-line: #d4d7b1;
-  --forest-light: #ead39a;
-  --focus: #986b27;
-}
-:root[data-forest-theme="night"] {
-  --bg: #182d34;
-  --page-top: #25434b;
-  --page-heading: #fffdf5;
-  --page-muted: #d7e2da;
-  --page-link: #e6d5a9;
-  --hero-bg: #142c39;
-  --hero-fade: #28505a;
-  --hero-copy: #fffdf5;
-  --hero-muted: #e2e8e4;
-  --forest-distant: #58767b;
-  --forest-middle: #365c60;
-  --forest-near: #203b43;
-  --forest-leaf: #6c9291;
-  --forest-line: #a9c2ba;
-  --forest-light: #f2e0ac;
-}
+/* Shared Mountain × Stream; page layout and behavior unchanged. */
 html { scroll-padding-top: 100px; }
-body {
-  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Segoe UI", sans-serif;
-  background: linear-gradient(172deg, var(--page-top) 0, var(--bg) 520px) no-repeat var(--bg);
-}
-.nav { background: #f7f5ef; }
+
 .hero { padding: 34px 0 20px; }
 .hero-box {
   padding: 26px 30px 22px;
   border: 0;
   border-radius: 20px;
-  background: linear-gradient(115deg,var(--hero-bg) 20%,var(--hero-fade) 100%);
+  background:var(--hero-bg);
   color: var(--hero-copy);
 }
 .hero-intro {
@@ -75,8 +30,8 @@ body {
   user-select: none;
 }
 .hero-forest .night-detail { display: none; }
-:root[data-forest-theme="night"] .hero-forest .day-detail { display: none; }
-:root[data-forest-theme="night"] .hero-forest .night-detail { display: inline; }
+:root[data-ww-theme="night"] .hero-forest .day-detail { display: none; }
+:root[data-ww-theme="night"] .hero-forest .night-detail { display: inline; }
 .guide-card {
   position: relative;
   margin-top: 12px;
@@ -99,8 +54,8 @@ button:focus-visible, a:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
-:root[data-forest-theme="night"] .clear-filter-btn:focus-visible,
-:root[data-forest-theme="night"] footer a:focus-visible { outline-color: #ead39a; }
+:root[data-ww-theme="night"] .clear-filter-btn:focus-visible,
+:root[data-ww-theme="night"] footer a:focus-visible { outline-color: #ead39a; }
 @media (max-width:820px) {
   .hero-box { padding: 24px 22px 18px; }
   .hero-intro { min-height: 110px; }
@@ -127,3 +82,60 @@ button:focus-visible, a:focus-visible {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Map page-local variables onto the published shared brand v1; safe light defaults. */
+:root {
+  --bg:var(--ww-bg,#f3f6f5);--card:var(--ww-card,#fff);--text:var(--ww-text,#18332d);
+  --muted:var(--ww-muted,#47625c);--line:var(--ww-line,#d2ded9);
+  --accent:var(--ww-accent,#17666b);--accent-soft:var(--ww-soft,#e4efeb);
+  --action:var(--ww-action,#126b70);--action-text:var(--ww-action-text,#fff);
+  --surface:var(--ww-surface,#e8efec);--radius:8px;--max:1120px;
+  --page-heading:var(--text);--page-muted:var(--muted);--page-link:var(--accent);
+  --hero-bg:#124d40;--hero-copy:#fff;--hero-muted:#d9eee3;
+  --forest-distant:#86dbae;--forest-middle:#4b9f79;--forest-near:#133c33;
+  --forest-leaf:#a2db8d;--forest-line:#dde9af;--forest-light:#ffd478;
+  --danger:#8a3530;--danger-soft:#f8e5e2;--warning:#74471e;--warning-soft:#f4e5d7;
+  --success:#345744;--success-soft:#e4ede4;--neutral:#47625c;--neutral-soft:#e8efec;
+  --focus:var(--ww-focus,#96602d);
+}
+:root[data-ww-theme="night"] {
+  --hero-bg:#152e49;--hero-muted:#d4e7f0;
+  --forest-distant:#779dbd;--forest-middle:#42858f;--forest-near:#16384c;
+  --forest-leaf:#5cb9ab;--forest-line:#bce4da;
+  --danger:#ffd6d3;--danger-soft:#543331;--warning:#ffddb2;--warning-soft:#513b23;
+  --success:#b8e9c8;--success-soft:#254b3b;--neutral:#b3cbc6;--neutral-soft:#294950;
+}
+html{scroll-padding-top:100px}
+body{background:var(--bg);color:var(--text);font-family:var(--ww-font,"Noto Sans TC","Microsoft JhengHei",sans-serif)}
+.hero-box{background:var(--hero-bg);color:var(--hero-copy);border:0;border-radius:0}
+.hero .lead{color:var(--hero-muted)}
+.ww-header a:focus-visible,.ww-header select:focus-visible{outline-color:#f0b477}
+.ww-theme-control select{box-shadow:none}
+.btn{background:var(--action);border-color:var(--action);color:var(--action-text);border-radius:5px;min-height:44px}
+.btn.secondary{background:transparent;border-color:var(--line);color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:2px solid var(--focus);outline-offset:3px
+}
+.card,.calendar-shell,.event-panel,.success-card{border-radius:8px;box-shadow:none}
+@media(max-width:640px){html{scroll-padding-top:122px}}
+/* Retain distinct activity and availability colors in both modes. */
+.guide-card{background:var(--card);border-color:var(--line);color:var(--text);border-radius:8px}
+.day:not(.empty){background:var(--card)}
+.day.today .day-number{background:var(--action);color:var(--action-text)}
+.day:hover{border-color:var(--accent)}
+.event-card,.event-mini{background:var(--surface);border-color:var(--line);border-radius:5px}
+.event-description,.event-mini-title{color:var(--text)}
+.event-mini[class*="type-"] .event-mini-title{color:inherit}
+.availability-badge.warning{color:var(--warning)}
+.availability-badge.closed{color:var(--neutral)}
+.control-btn,.btn{border-radius:5px}
+.day{border-radius:5px}
+:root[data-ww-theme="night"] .type-family{background:#254b3b;color:#b8e9c8;border-color:#416957}
+:root[data-ww-theme="night"] .type-night{background:#294862;color:#cee2fe;border-color:#4e6a81}
+:root[data-ww-theme="night"] .type-adult{background:#614631;color:#ffddb2;border-color:#856548}
+:root[data-ww-theme="night"] .type-special{background:#543331;color:#ffd6d3;border-color:#84524e}
+:root[data-ww-theme="night"] .type-unknown{border-color:var(--line)}
+:root[data-ww-theme="night"] .dot-green{background:#9ae0ab}
+:root[data-ww-theme="night"] .dot-yellow{background:#ffd478}
+:root[data-ww-theme="night"] .dot-red{background:#ffaaa6}
+:root[data-ww-theme="night"] .dot-gray{background:#b3cbc6}

@@ -1,20 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {runInNewContext} from 'node:vm';
-const script=readFileSync(new URL('../calendar-theme.js',import.meta.url),'utf8');
-function setup(initial){
- let time=initial,interval,visibility;
- class FixedDate extends Date {constructor(...args){super(...(args.length?args:[time]));}}
- const doc={documentElement:{dataset:{}},hidden:false,addEventListener(name,handler){assert.equal(name,'visibilitychange');visibility=handler;}};
- runInNewContext(script,{Date:FixedDate,Intl,Number,document:doc,setInterval(fn,ms){assert.equal(ms,60000);interval=fn;}});
- return {theme:()=>doc.documentElement.dataset.forestTheme,set(t){time=t;},tick:()=>interval(),visibility:()=>visibility()};
-}
-test('Taipei day starts at 06:00 and night at 18:00, independent of client timezone',()=>{
- for(const [time,theme] of [['2027-03-15T21:59:59Z','night'],['2027-03-15T22:00:00Z','day'],['2027-03-16T09:59:59Z','day'],['2027-03-16T10:00:00Z','night']])assert.equal(setup(time).theme(),theme);
-});
-test('open page updates on timer and visibility change',()=>{
- const s=setup('2027-03-16T09:59:00Z');assert.equal(s.theme(),'day');s.set('2027-03-16T10:00:00Z');s.tick();assert.equal(s.theme(),'night');s.set('2027-03-16T22:00:00Z');s.visibility();assert.equal(s.theme(),'day');
+import {createHash} from 'node:crypto';
+const digest=s=>createHash('sha256').update(s).digest('hex');
+test('opt-in shared brand; operational content and inline scripts unchanged',()=>{
+ for(const [file,bodyHash,scriptHash] of [["index.html", "79459eacc1872206bbf5ee0f366b721a7f40260f3acaac60bd4ff22a7eea3114", "5e8cda193c826371e1ac928ab1a96609d7d747582dd4a95060771ac4f197427a"]]){
+  const h=readFileSync(new URL('../'+file,import.meta.url),'utf8').replaceAll('\r\n','\n');
+  assert.match(h,/data-ww-theme-page/);assert.match(h,/shared\/brand-v1\.css/);assert.match(h,/shared\/brand-v1\.js/);
+  assert.match(h,/favicon\.png/);assert.doesNotMatch(h,/shared\/navbar\./);
+  assert.equal(digest(h.match(/<header class="hero">[\s\S]*?(?=<footer)/)[0]),bodyHash);
+  assert.equal(digest([...h.matchAll(/<script>[\s\S]*?<\/script>/g)].at(-1)[0]),scriptHash);
+ }
 });
 test('illustration is decorative and metadata remains canonical',()=>{
  const h=readFileSync(new URL('../index.html',import.meta.url),'utf8');
